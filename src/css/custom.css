@@ -1,0 +1,7 @@
+:root {--ifm-color-primary:#805800;--ifm-color-primary-dark:#735000;--ifm-color-primary-darker:#694900;--ifm-color-primary-darkest:#563b00;--ifm-color-primary-light:#8d6100;--ifm-color-primary-lighter:#976800;--ifm-color-primary-lightest:#a87600;}
+[data-theme='dark'] {--ifm-color-primary:#edc66c;--ifm-color-primary-dark:#e4b54d;--ifm-color-primary-darker:#deac39;--ifm-color-primary-darkest:#bc8a20;--ifm-color-primary-light:#f1d18a;--ifm-color-primary-lighter:#f4d89e;--ifm-color-primary-lightest:#f9e8c3;--ifm-background-color:#101722;}
+.course-grid {display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1rem;margin:2rem 0;}
+.course-card {border:1px solid var(--ifm-color-emphasis-300);border-radius:12px;padding:1.2rem;color:var(--ifm-font-color-base);display:block;}
+.course-card:hover {border-color:var(--ifm-color-primary);text-decoration:none;}
+.course-card strong {color:var(--ifm-color-primary);font-size:1.3rem;}
+.learning-hero {text-align:center;padding:4rem 1rem 2rem;}

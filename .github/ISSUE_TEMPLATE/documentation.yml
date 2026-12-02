@@ -1,0 +1,10 @@
+name: Documentation improvement
+description: Propose or report an improvement
+body:
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Include the certification, context and expected outcome. Do not share confidential material.
+    validations:
+      required: true
