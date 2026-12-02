@@ -1,101 +1,174 @@
-import React from 'react';
+import React, {useState} from 'react';
 import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
-const courses = [
+
+const groups = [
   {
-    "id": "lfcs",
-    "name": "Linux Foundation Certified System Administrator",
-    "status": "Planned"
+    "title": "Linux and cloud-native foundations",
+    "courses": [
+      {
+        "id": "lfcs",
+        "name": "Linux Foundation Certified System Administrator",
+        "status": "Planned"
+      },
+      {
+        "id": "kcna",
+        "name": "Kubernetes and Cloud Native Associate",
+        "status": "Initial development planned"
+      },
+      {
+        "id": "kcsa",
+        "name": "Kubernetes and Cloud Security Associate",
+        "status": "Initial development planned"
+      }
+    ]
   },
   {
-    "id": "kcna",
-    "name": "Kubernetes and Cloud Native Associate",
-    "status": "Initial development planned"
+    "title": "Kubernetes administration, development and security",
+    "courses": [
+      {
+        "id": "cka",
+        "name": "Certified Kubernetes Administrator",
+        "status": "Planned"
+      },
+      {
+        "id": "ckad",
+        "name": "Certified Kubernetes Application Developer",
+        "status": "Planned"
+      },
+      {
+        "id": "cks",
+        "name": "Certified Kubernetes Security Specialist",
+        "status": "Planned"
+      },
+      {
+        "id": "ckne",
+        "name": "Certified Kubernetes Network Engineer",
+        "status": "Planned"
+      }
+    ]
   },
   {
-    "id": "kcsa",
-    "name": "Kubernetes and Cloud Security Associate",
-    "status": "Initial development planned"
+    "title": "Networking and policy",
+    "courses": [
+      {
+        "id": "ica",
+        "name": "Istio Certified Associate",
+        "status": "Planned"
+      },
+      {
+        "id": "cca",
+        "name": "Cilium Certified Associate",
+        "status": "Planned"
+      },
+      {
+        "id": "kca",
+        "name": "Kyverno Certified Associate",
+        "status": "Planned"
+      }
+    ]
   },
   {
-    "id": "cka",
-    "name": "Certified Kubernetes Administrator",
-    "status": "Planned"
+    "title": "Observability",
+    "courses": [
+      {
+        "id": "pca",
+        "name": "Prometheus Certified Associate",
+        "status": "Planned"
+      },
+      {
+        "id": "otca",
+        "name": "OpenTelemetry Certified Associate",
+        "status": "Planned"
+      }
+    ]
   },
   {
-    "id": "ckad",
-    "name": "Certified Kubernetes Application Developer",
-    "status": "Planned"
+    "title": "GitOps and platform engineering",
+    "courses": [
+      {
+        "id": "capa",
+        "name": "Certified Argo Project Associate",
+        "status": "Planned"
+      },
+      {
+        "id": "cgoa",
+        "name": "Certified GitOps Associate",
+        "status": "Planned"
+      },
+      {
+        "id": "cba",
+        "name": "Certified Backstage Associate",
+        "status": "Planned"
+      },
+      {
+        "id": "cnpa",
+        "name": "Certified Cloud Native Platform Engineering Associate",
+        "status": "Planned"
+      },
+      {
+        "id": "cnpe",
+        "name": "Certified Cloud Native Platform Engineer",
+        "status": "Planned"
+      }
+    ]
   },
   {
-    "id": "cks",
-    "name": "Certified Kubernetes Security Specialist",
-    "status": "Planned"
-  },
-  {
-    "id": "ckne",
-    "name": "Certified Kubernetes Network Engineer",
-    "status": "Planned"
-  },
-  {
-    "id": "pca",
-    "name": "Prometheus Certified Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "ica",
-    "name": "Istio Certified Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "cca",
-    "name": "Cilium Certified Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "capa",
-    "name": "Certified Argo Project Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "cgoa",
-    "name": "Certified GitOps Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "cba",
-    "name": "Certified Backstage Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "otca",
-    "name": "OpenTelemetry Certified Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "kca",
-    "name": "Kyverno Certified Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "cnpa",
-    "name": "Certified Cloud Native Platform Engineering Associate",
-    "status": "Planned"
-  },
-  {
-    "id": "cnpe",
-    "name": "Certified Cloud Native Platform Engineer",
-    "status": "Planned"
-  },
-  {
-    "id": "kaia",
-    "name": "Kubernetes AI Associate",
-    "status": "Awaiting official release"
-  },
-  {
-    "id": "ckie",
-    "name": "Certified Kubernetes Inference Engineer",
-    "status": "Awaiting official release"
+    "title": "AI infrastructure — upcoming",
+    "courses": [
+      {
+        "id": "kaia",
+        "name": "Kubernetes AI Associate",
+        "status": "Awaiting official release"
+      },
+      {
+        "id": "ckie",
+        "name": "Certified Kubernetes Inference Engineer",
+        "status": "Awaiting official release"
+      }
+    ]
   }
 ];
-export default function Home() {return <Layout title="Learn cloud native" description="Independent community learning paths"><header className="learning-hero"><h1>Golden Kubestronaut Learning Path</h1><p>Open-source cloud-native education for everyone.</p><Link className="button button--primary button--lg" to="/docs/introduction">Start learning</Link>{' '}<Link className="button button--secondary button--lg" href="https://github.com/TattooedDevv/Golden-Kubestronaut-Learning-Path/blob/main/CONTRIBUTING.md">Contribute</Link></header><main className="container"><h2>Explore certification paths</h2><p>19 planned paths • Curriculum under development</p><div className="course-grid">{courses.map(c=><Link key={c.id} className="course-card" to={'/docs/certifications/'+c.id+'/'}><strong>{c.id.toUpperCase()}</strong><p>{c.name}</p><small>{c.status}</small></Link>)}</div></main></Layout>;}
+
+export default function Home() {
+  const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
+  const matches = groups.map(group => ({...group, courses: group.courses.filter(course =>
+    (filter === 'all' || (filter === 'first' ? course.status === 'Initial development planned' : course.status === 'Awaiting official release')) &&
+    (course.id + ' ' + course.name).toLowerCase().includes(query.trim().toLowerCase())
+  )})).filter(group => group.courses.length);
+  return (
+    <Layout title="Cloud-native learning paths" description="Free, independent cloud-native curriculum developed in the open.">
+      <header className="learning-hero">
+        <div className="container">
+          <p className="hero-eyebrow">COMMUNITY-DRIVEN • OPEN SOURCE</p>
+          <h1>Golden Kubestronaut<br/>Learning Path</h1>
+          <p className="hero-description">Build practical cloud-native skills through structured lessons, labs, troubleshooting and original assessments.</p>
+          <div className="hero-actions">
+            <Link className="button button--primary button--lg" to="/docs/introduction">Explore the curriculum</Link>
+            <Link className="button button--secondary button--lg" href="https://github.com/TattooedDevv/Golden-Kubestronaut-Learning-Path/blob/main/CONTRIBUTING.md">Become a contributor</Link>
+          </div>
+          <div className="learning-stats"><span><strong>19</strong> planned paths</span><span><strong>2</strong> initial course priorities</span><span><strong>Open</strong> to contributions</span></div>
+        </div>
+      </header>
+      <main className="container learning-content">
+        <section aria-labelledby="start-heading" className="start-panel">
+          <div><p className="hero-eyebrow">START HERE</p><h2 id="start-heading">Build your foundations</h2><p>KCNA and KCSA are our first planned courses. Full lessons are not yet available.</p></div>
+          <div className="hero-actions"><Link className="button button--outline button--primary" to="/docs/certifications/kcna/">Explore KCNA</Link><Link className="button button--outline button--primary" to="/docs/certifications/kcsa/">Explore KCSA</Link></div>
+        </section>
+        <section aria-labelledby="catalog-heading">
+          <h2 id="catalog-heading">Explore certification paths</h2>
+          <p>Choose a subject area. All courses are currently planned or awaiting release.</p>
+          <div className="catalog-controls">
+            <label>Find a certification<input type="search" placeholder="Search by name or acronym" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+            <label>Course status<select value={filter} onChange={e=>setFilter(e.target.value)}><option value="all">All paths</option><option value="first">Initial course priorities</option><option value="upcoming">Awaiting official release</option></select></label>
+          </div>
+          <p role="status" className="catalog-count">{matches.reduce((count,g)=>count+g.courses.length,0)} paths shown</p>
+          {matches.map(group => <section key={group.title} className="course-category"><h3>{group.title}</h3><div className="course-grid">{group.courses.map(course=><Link key={course.id} className="course-card" to={'/docs/certifications/'+course.id+'/'}><strong>{course.id.toUpperCase()}</strong><p>{course.name}</p><small className="course-status">{course.status}</small><span className="course-link">View learning path →</span></Link>)}</div></section>)}
+          {matches.length===0 && <p>No matching certifications. Try another search.</p>}
+        </section>
+        <section className="start-panel community-panel"><div><h2>Learn together. Build in the open.</h2><p>Help develop lessons, labs, diagrams and technical reviews. Certification is not required to contribute.</p></div><Link className="button button--primary" href="https://github.com/TattooedDevv/Golden-Kubestronaut-Learning-Path/blob/main/CONTRIBUTING.md">Contribution guide</Link></section>
+      </main>
+    </Layout>
+  );
+}
