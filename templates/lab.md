@@ -1,13 +1,21 @@
 # Lab title
 
-## Objective
+Status: Draft / untested
 
-## Environment and prerequisites
+## Objective and estimated duration
+
+## Supported environment and version requirements
+
+## Setup and isolated context
 
 ## Tasks
 
-## Verification criteria
+## Expected results and verification
 
-## Cleanup
+## Troubleshooting and hints
+
+## Cleanup and reset
 
 ## Separate solution reference
+
+## Test evidence and sources

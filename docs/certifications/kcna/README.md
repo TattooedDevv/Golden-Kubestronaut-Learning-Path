@@ -1,20 +1,22 @@
 ---
 title: KCNA — Kubernetes and Cloud Native Associate
+sidebar_position: 1
 sidebar_label: KCNA
 slug: /certifications/kcna/
 ---
 # Kubernetes and Cloud Native Associate (KCNA)
 
-**Curriculum status:** Initial development planned.
+**Status: Curriculum in development.** This is an independent, free learning path for beginners. Module outlines are planned material, not completed lessons or available labs.
 
-Course materials are not yet available.
+Start with [prerequisites](prerequisites.md), review the [exam objectives](exam-objectives.md), then follow the [curriculum](curriculum.md) in sequence.
 
-## Planned materials
+## Learning approach
 
-- Curriculum and official objective mapping
-- Lessons and demonstrations
-- Guided labs and independent assignments
-- Assessments and troubleshooting
-- Separate solutions and references
+Learn the concept, observe a demonstration, practice in an isolated environment, troubleshoot, and explain your decisions. Browser-based Killercoda scenarios and local Kind labs are planned where appropriate.
 
-[Official certification resources](https://www.cncf.io/training/certification/)
+## Official resources
+
+- [CNCF KCNA](https://www.cncf.io/training/certification/kcna/)
+- [Kubernetes documentation](https://kubernetes.io/docs/)
+
+This independent community project is not affiliated with CNCF or the Linux Foundation.
