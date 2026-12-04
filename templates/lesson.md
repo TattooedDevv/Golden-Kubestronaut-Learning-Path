@@ -1,13 +1,19 @@
 # Lesson title
 
+Status: Draft
+
 ## Learning outcomes
+
+## Exam objective mapping and supplementary scope
 
 ## Prerequisites
 
-## Concepts
+## Concepts and original examples
 
-## Demonstration
+## Diagram or demonstration
 
-## Knowledge check
+## Guided practice
 
-## References
+## Knowledge check and explanation
+
+## References and attribution
